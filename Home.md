@@ -1,7 +1,7 @@
 Welcome to the cameras wiki!
 
 ## Introduction
-This github project will hopefully explain the process that creates video snippets used by the @leavitt_palmer twitter account. The code shared here will need to be modified manually somewhat to run on a different system and camera angle.  
+This github project will hopefully explain the process and code that captures video snippets used by the @leavitt_palmer twitter account. The code shared here will need to be modified manually somewhat to run on a different system and camera angle.  
 
 The camera used for the stop sign is made by Amcrest and it's their 2M 1080p internal camera pointed out a window. It can't be mounted outside because it has no weather protection. I have about 12 Amcrest cameras using parts of this set of software scripts in some way to store motion detect snippets.
 
@@ -27,13 +27,34 @@ Next you have to set in the camera the FTP server IP address as well as the came
 
 Once you have your angle set then go to the Motion Detect and choose a small area to trigger the motion detect. You don't want it too sensitive so that it triggers all the time, Filtering approaches will be covered in Chapter 2 of the code explainer.
 
-### An Ubuntu 22.04 Linux FTP server
-The key to this entire operation is acquiring the video and snapshot file from the camera. There are two ways to do this on the Amcrest cameras: 1) Write to an SD Card plugged into the camera or 2) FTP the video and snapshot files to an FTP server.
+### An FTP server
+Linux is the easiest since vstftpd, and FTP server, is almost always included in every base distro. All linux distros have bash and perl. There's nothing exotic in any of these scripts so old versions of perl and bash will probably work. Most this code was developed under Ubuntu 18.04. 
 
-Option 1 requires manual work. Option 2 allows for 
+Will need to install the DBI module for perl <insert instructions here>
 
+Windows can run an FTP server and theoretically run bash and perl scripts but don't know how that would be done.
 
-This wiki will explain the process in 4 chapters:
+Sqlite3, or some kind of sql database is required for Chapter 4 of the scripts: Slice,Dice,and Database.
 
-### Chaper 1: Moving files.
+Each of the four Chapters will be code that reads from a disk, processes that data, then writes to a disk for the next Chapter to deal with. 
 
+## Chaper 1: Moving files.
+A nice thing about this camera is that they store them in an .mp4 format that almost all video editing software can read. The not so nice is where and how they store it. This Chapter will describe the cmove program which stands for camera move. It's usage is:
+
+`cmove camera#`
+
+The uploaded file is called `cmove4.sh` and is the most current version of `cmove`. The script starts out like this which you'll need to edit. Since script works I'm uploading as is and will try and explain it here.
+```
+     BASE="/home/mea/cams" 
+     LOG=$BASE/cron.log ;
+     CAMLOG=$BASE/none.log ; # init this!
+     mydate=$( date +%Y%m%d%H%M ) ;
+     CAMNUM="none" ; # this is arged
+     mytype="mp4" ;
+     DUMP="/tmp/dump/dump" ;
+```
+
+BASE is where your all your camera directories are located. Camera6 directory would be at $BASE/camera6.
+LOG and CAMLOG are log files. Since this script is called by a Unix cron job the normal LOG writes appends cron.log.
+
+The DUMP directory gets made if not there and used to move files needed for deletion. Moving is preferable to deletion in case of a bug in this script. The DUMP directory gets cleared out periodically via the OS.
