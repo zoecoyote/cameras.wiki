@@ -1,22 +1,42 @@
 Welcome to the cameras wiki!
 
 ## Introduction
-This github project will hopefully explain the process and code that captures video snippets used by the @leavitt_palmer twitter account. The code shared here will need to be modified manually somewhat to run on a different system and camera angle.  
+This github project will hopefully explain the process and code that captures video snippets used by the @leavitt_palmer twitter account. The code shared here will need to be modified manually somewhat to run on a different system and camera angle.
 
-The camera used for the stop sign is made by Amcrest and it's their 2M 1080p internal camera pointed out a window. It can't be mounted outside because it has no weather protection. I have about 12 Amcrest cameras using parts of this set of software scripts in some way to store motion detect snippets.
+This project will be split into 4 chapters:
 
-I chose Amcrest because they're easy to find on Amazon and relatively cheap, $50 for indoor models, $60 for POE external. Their quality has improved over the years and for the most part they work but their most important feature; all video is stored locally. They are firewalled from sending anything to the Internet.
+* Chapter 1: Moving Files
+* Chapter 2: Filtering Approaches
+* Chapter 3: Reviewing
+* Chapter 4: Slice,Dice,and Database
 
-The stop sign at Leavitt and Palmer is very low traffic, about 100-150 approaches per operating day, higher in the summer lower in the winter. This allows using the on camera zone motion detect. Once the camera detects a motion it takes 5 jpeg snapshots one second apart and creates a .mp4 video file starting around 5 seconds before the motion detect and around 10-20 seconds after.
+The camera used for the stop sign is made by Amcrest and it's their 2M 1080p internal camera pointed out a window. It can't be mounted outside because it has no weather protection. I have many other Amcrest cameras doing other tasks. All cameras utilize Chapter 1 of this project to present files in an orderly fashipn for subsequent scripts to process. Chapters 2-4 are used only by the stop sign camera.
 
-The camera gets confused in high traffic situations and can freeze and drop motion detects. If you have a situation where there's a lot of activity it would be better to not use the camera motion detect and process the entire feed on a server. This would require a different set of software which is probably can be found somewhere here on github.
+Amcrest are easy to find on Amazon and relatively cheap, $50 for indoor models, $60 for POE external. Their quality has improved over the years and for the most part they work but their most important feature; they allow for all video to be stored locally. They are firewalled from sending anything to the Internet.
+
+The stop sign at Leavitt and Palmer is very low traffic, about 100-150 approaches per operating day, higher in the summer lower in the winter. This allows using the on camera zone motion detect. Once the camera detects a motion it takes 5 jpeg snapshots one second apart and creates a .mp4 video file starting around 5 seconds before the motion detect and around 10-30 seconds after.
+
+The camera gets confused in high traffic situations and can freeze and drop motion detects. If you have a situation where there's a lot of activity it would be better to not use the camera motion detect and process the entire feed on a server. This would require a different set of software which probably can be found somewhere here on github.
 
 ## Setup
-Which brings us to setup.
 
-Amcrest cameras can store file to a local removable SD card on the camera or it can send files to an FTP server off site. We use FTP which will be explained more in Chapter 1 section of the code. The code listed here uses a Linux server running vsftpd daemon which is the most common FTP server for Linux. Any Linux distro can do this. You can get FTP server software for Windows.
+Amcrest cameras can store files to a local removable SD card on the camera or it can send files to an FTP server off camera. FTP which will be explained more in Chapter 1 section of the code. The code listed here uses a Linux server running vsftpd daemon which is the most common FTP server for Linux. Any Linux distro can do this.
 
-FTP allows the camera to transfer files automatically to a server that can further process them unattended. FTP credentials are sent in the clear (unencrypted) meaning anyone who snoops the network can become a camera user. Unix is designed to be multi user and there are ways to make it more secure but it is a risk. The upside of FTP is in its simplicity.
+You can get FTP server software for Windows and run a Linux subsystem that might run bash and perl scripts but I don't know how to do that. The rest of this wiki will assume a Linux/Unix setup.
+
+FTP allows the camera to transfer files automatically to a server that can further process them unattended. FTP credentials are sent in the clear (unencrypted) meaning anyone who snoops the network can become a camera user. Unix is designed to be multi user and there are ways to make it more secure but it is a risk. The upside of FTP is in its simplicity. 
+
+The first step is to create a camera user so as root you would type:
+
+`adduser cameras`
+
+It will ask for a password which you'll have to enter into the camera's FTP setup section. Since this password can be easily snooped it doesn't have to be secure, just easy to remember. All cameras will FTP into this account using this password. 
+
+Next you want to add your user to the cameras group:
+
+`usermod -a -G cameras myuserid`
+
+Now myuserid can read and write and file in /home/cameras which is where all the .mp4 and .jpeg files will be stored via FTP. The myuserid account needs to write in order to move those files instead of simply copying them. This assumes FTP is configures with group write permissions. Configuring FTP server is outside the scope of this wiki.
 
 I always connect cameras via wires. Wireless works most of the time but fails a lot. Cutting wireless out of the equation using a physical wire to a server or network switch is very reliable. If on a non-wifi subnet that lessens the chance of someone snooping usernames and passwords.
 
@@ -39,7 +59,17 @@ Sqlite3, or some kind of sql database is required for Chapter 4 of the scripts: 
 Each of the four Chapters will be code that reads from a disk, processes that data, then writes to a disk for the next Chapter to deal with. 
 
 ## Chaper 1: Moving files.
-A nice thing about this camera is that they store them in an .mp4 format that almost all video editing software can read. The not so nice is where and how they store it. This Chapter will describe the cmove program which stands for camera move. It's usage is:
+The camera stores video files in .mp4 format that almost all video editing software can read. They're stored however in a very deep, very counterintuitive directory structure. Here is an example filename from the stop sign camera:
+
+`/home/cameras/camera6/AMC000E9_26BK8H/2023-08-15/001/dav/09/09.23.04-09.23.26[M][0@0][0].mp4`
+
+This is a complete path from root down. AMC000E9_26BK8H is the camera's serial number so unique. We convert date to a dateid in the format YYYYMMDD so this dateid would be 20230815. The time sequence number here would be 092304 which is 4 seconds after 9:23AM. We need to move this file path to a file in the format:
+
+`dateid_seqnum.mp4` or `20230815_092304.mp4`
+
+
+
+This Chapter will describe the cmove program which stands for camera move. It's usage is:
 
 `cmove camera#`
 
