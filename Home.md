@@ -59,6 +59,8 @@ Sqlite3, or some kind of sql database is required for Chapter 4 of the scripts: 
 Each of the four Chapters will be code that reads from a disk, processes that data, then writes to a disk for the next Chapter to deal with. 
 
 ## Chaper 1: Moving files.
+Moving files off where the cameras puts them and renaming them in civilized fashion for subsequent scripts to process is the most important aspect of this github. All my cameras use this script. Only the stop sign camera proceeds to Chapters 2-4.
+
 The camera stores video files in .mp4 format that almost all video editing software can read. They're stored however in a very deep, very counterintuitive directory structure. Here is an example filename from the stop sign camera:
 
 `/home/cameras/camera6/AMC000E9_26BK8H/2023-08-15/001/dav/09/09.23.04-09.23.26[M][0@0][0].mp4`
