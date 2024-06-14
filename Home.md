@@ -110,6 +110,44 @@ This script needs an argument in the form of camera4 or camera14. This is becaus
 
 ```
 DESTREPO="$BASE/$CAMNUM/new" 
+SRCREPO="/home/cameras/$CAMNUM" ;
 ```
+
+DESTREPO is the directory where everything gets dumped into. This directory will be divided into day subdirectories identified by dateid (YYYYMMDD). The cmove script will create all of these.
+
+SRCREPO is the root directory for the cameras. These root directories need to be made manually as the cameras user. I name  them camera#. You must specify that directory configuring FTP in the camera.
+
+```
+mp4files=$( find $SRCREPO | grep "\.${mytype}$" ) ;
+```
+This command will find complete paths below $SRCREPO of all mp4 file. The variable mytype is carried over from when files could be .mkv or .dav or whatever. Amcrest cameras settled on mp4 awhile ago. Other cameras however ...?
+
+```
+MIN_MP4_SIZE=2500000 ;
+for file2 in $mp4files
+do
+```
+Here we start a big do loop going through the mp4 files file by file to parse day and time according to the camera. It also makes a dateid directory if one hasn't been created to dump all the snippet directories identified by dateid_seqnum.
+
+Now we need to process jpegs.
+```
+jpegfiles=$( find $SRCREPO | grep "\.jpg$" ) ;
+for file2 in $jpegfiles
+do
+```
+This do loop is a mess. Assume you're camera14 and you get this:
+```
+        elif [ $CAMNUM == "camera7" ] || [ $CAMNUM == "camera2" ] || [ $CAMNUM == "camera14" ] || [ $CAMNUM == "camera11" ] || [ $CAMNUM == "camera10" ] || [ $CAMNUM == "camera12" ] ; then
+                myday=$( echo $file2 | awk 'BEGIN{ FS="/" }{print $(NF-3) }' | sed -e "s/-//g" ) ;
+                xfile2=$( basename $file2) ;
+                mytime=$( echo "${xfile2:0:8}" | sed -e "s/\.//g" ) ;
+```
+
+
+
+
+
+
+
 
 
