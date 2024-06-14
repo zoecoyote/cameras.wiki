@@ -142,7 +142,7 @@ This do loop is a mess. Assume you're camera14 and you get this:
                 xfile2=$( basename $file2) ;
                 mytime=$( echo "${xfile2:0:8}" | sed -e "s/\.//g" ) ;
 ```
-Let's mode the mp4 files.
+Let's move mp4 files.
 ```
 VIDREPO=$DESTREPO/$myday ; # $DESTREPO has been checked above
 if [ $debug == "off" ] ; then
@@ -174,7 +174,15 @@ The JPEGREPO is where all the snapshots go which is in a subdirectory called sna
                 mv -n "$file2" $JPEGREPO/${myday}_${mytime}.jpg ;
         fi
 ```
-The above moves the found file under cameras into the local ...new/dateid/snaps directory. 
+The above moves the found file under cameras into the local ...new/dateid/snaps directory.
+The new directory structure would look like this for a single example snippet.
+```
+/home/myuser/cams/camera6/new/20240601/20240601_030000.mp4
+/home/myuser/cams/camera6/new/20240601/snaps/20240601_030002.jpg
+/home/myuser/cams/camera6/new/20240601/snaps/20240601_030003.jpg
+/home/myuser/cams/camera6/new/20240601/snaps/20240601_030004.jpg
+/home/myuser/cams/camera6/new/20240601/snaps/20240601_030005.jpg
+/home/myuser/cams/camera6/new/20240601/snaps/20240601_030006.jpg
 
 From here you can branch out in many directions. One day I was going to wrap this into html forms showing snapshots on a web page which would make browsing dailies easy. Instead there's a shell script called play_3.0.sh that should work but I haven't cleaned it or made it user friendly.
 
