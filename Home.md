@@ -176,6 +176,17 @@ The JPEGREPO is where all the snapshots go which is in a subdirectory called sna
 ```
 The above moves the found file under cameras into the local ...new/dateid/snaps directory. 
 
+From here you can branch out in many directions. One day I was going to wrap this into html forms showing snapshots on a web page which would make browsing dailies easy. Instead there's a shell script called play_3.0.sh that should work but I haven't cleaned it or made it user friendly.
+
+The play script requires ffplay which comes with the ffmpeg package that is needed in later Chapters. The program feh is called to display snapshot jpegs. It is quick and simple and can be installed by:
+```
+apt install ffmpeg
+apt install feh
+```
+That is all for now. The next chapter will cover filtering that is used by camera6, the stop sign camera. Filtering uses the 5 snapshots to determine if it's an approach or something else. This normally eliminates around 2/3 of all camera snippets. In a normal summer day the stop sign camera gets 450 triggers and filtering cuts it down to around 150. In the winter that number is down to 100.
+
+
+
 
 
 
