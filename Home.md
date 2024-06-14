@@ -183,6 +183,7 @@ The new directory structure would look like this for a single example snippet.
 /home/myuser/cams/camera6/new/20240601/snaps/20240601_030004.jpg
 /home/myuser/cams/camera6/new/20240601/snaps/20240601_030005.jpg
 /home/myuser/cams/camera6/new/20240601/snaps/20240601_030006.jpg
+```
 
 From here you can branch out in many directions. One day I was going to wrap this into html forms showing snapshots on a web page which would make browsing dailies easy. Instead there's a shell script called play_3.0.sh that should work but I haven't cleaned it or made it user friendly.
 
