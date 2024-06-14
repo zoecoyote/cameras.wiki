@@ -57,7 +57,7 @@ Next you have to set in the camera the FTP server IP address as well as the came
 Once you have your angle set then go to the Motion Detect and choose a small area to trigger the motion detect. You don't want it too sensitive so that it triggers all the time, Filtering approaches will be covered in Chapter 2 of the code explainer.
 
 ### An FTP server
-Linux is the easiest since vstftpd, and FTP server, is almost always included in every base distro. All linux distros have bash and perl. There's nothing exotic in any of these scripts so old versions of perl and bash will probably work. Most this code was developed under Ubuntu 18.04. 
+Linux is the easiest since vsftpd, an FTP server, is included in almost every base distro. All linux distros have bash and perl. There's nothing exotic in any of these scripts so old versions of perl and bash will probably work. Most this code was developed under Ubuntu 18.04. 
 
 Will need to install the DBI module for perl for later chapters. <insert instructions here>
 
@@ -142,6 +142,40 @@ This do loop is a mess. Assume you're camera14 and you get this:
                 xfile2=$( basename $file2) ;
                 mytime=$( echo "${xfile2:0:8}" | sed -e "s/\.//g" ) ;
 ```
+Let's mode the mp4 files.
+```
+VIDREPO=$DESTREPO/$myday ; # $DESTREPO has been checked above
+if [ $debug == "off" ] ; then
+        mv -n $file2 "$VIDREPO/${myday}_${mytime}.${mytype}" ;
+        echo "$LOGTXT mv $file2 $VIDREPO/${myday}_${mytime}.mp4" >> $CAMLOG ;
+else
+        echo "$LOGTXT mv $file2 $VIDREPO/${myday}_${mytime}.mp4" >> $CAMLOG ;
+fi
+```
+The mp4 files get moved from under cameras username to ...new/dateid directory with filename of dateid_seqnum.mp4 where seqnum is hhmmss. Dateid is an integer as well as seqnum after removing leading zeros. Useful for databases.
+The extraction of myday and mytime will be their filename as myday_mytime.jpg.
+```
+        JPEGREPO=$DESTREPO/$myday/snaps ;
+        if [ ! -d $JPEGREPO ] ; then
+                if [ $debug == "off" ] ; then
+                        echo "$LOGTXT mkdir $JPEGREPO" >> $LOG ;
+                        echo "$LOGTXT mkdir $JPEGREPO" >> $CAMLOG  ;
+                        mkdir $JPEGREPO ;
+                fi
+        fi
+```
+The JPEGREPO is where all the snapshots go which is in a subdirectory called snaps under each dateid directory in the new root directory for this camera transfer.
+```
+        if [ $debug == "on" ] ; then
+                echo "$LOGTXT mv $file2 $JPEGREPO/${myday}_${mytime}.jpg" >> $CAMLOG ;
+                echo "$LOGTXT mv $file2 $JPEGREPO/${myday}_${mytime}.jpg" ;
+        else
+                echo "$LOGTXT mv $file2 $JPEGREPO/${myday}_${mytime}.jpg" >> $CAMLOG ;
+                mv -n "$file2" $JPEGREPO/${myday}_${mytime}.jpg ;
+        fi
+```
+The above moves the found file under cameras into the local ...new/dateid/snaps directory. 
+
 
 
 
