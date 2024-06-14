@@ -129,6 +129,18 @@ do
 ```
 Here we start a big do loop going through the mp4 files file by file to parse day and time according to the camera. It also makes a dateid directory if one hasn't been created to dump all the snippet directories identified by dateid_seqnum.
 
+Let's move mp4 files.
+```
+VIDREPO=$DESTREPO/$myday ; # $DESTREPO has been checked above
+if [ $debug == "off" ] ; then
+        mv -n $file2 "$VIDREPO/${myday}_${mytime}.${mytype}" ;
+        echo "$LOGTXT mv $file2 $VIDREPO/${myday}_${mytime}.mp4" >> $CAMLOG ;
+else
+        echo "$LOGTXT mv $file2 $VIDREPO/${myday}_${mytime}.mp4" >> $CAMLOG ;
+fi
+```
+The mp4 files get moved from under cameras username to ...new/dateid directory with filename of dateid_seqnum.mp4 where seqnum is hhmmss. Dateid is an integer as well as seqnum after removing leading zeros. Useful for databases.
+
 Now we need to process jpegs.
 ```
 jpegfiles=$( find $SRCREPO | grep "\.jpg$" ) ;
@@ -142,17 +154,7 @@ This do loop is a mess. Assume you're camera14 and you get this:
                 xfile2=$( basename $file2) ;
                 mytime=$( echo "${xfile2:0:8}" | sed -e "s/\.//g" ) ;
 ```
-Let's move mp4 files.
-```
-VIDREPO=$DESTREPO/$myday ; # $DESTREPO has been checked above
-if [ $debug == "off" ] ; then
-        mv -n $file2 "$VIDREPO/${myday}_${mytime}.${mytype}" ;
-        echo "$LOGTXT mv $file2 $VIDREPO/${myday}_${mytime}.mp4" >> $CAMLOG ;
-else
-        echo "$LOGTXT mv $file2 $VIDREPO/${myday}_${mytime}.mp4" >> $CAMLOG ;
-fi
-```
-The mp4 files get moved from under cameras username to ...new/dateid directory with filename of dateid_seqnum.mp4 where seqnum is hhmmss. Dateid is an integer as well as seqnum after removing leading zeros. Useful for databases.
+
 The extraction of myday and mytime will be their filename as myday_mytime.jpg.
 ```
         JPEGREPO=$DESTREPO/$myday/snaps ;
