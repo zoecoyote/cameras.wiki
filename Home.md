@@ -99,3 +99,17 @@ BASE is where your all your camera directories are located. Camera6 directory wo
 LOG and CAMLOG are log files. Since this script is called by a Unix cron job the normal LOG writes appends cron.log.
 
 The DUMP directory gets made if not there and used to move files needed for deletion. Moving is preferable to deletion in case of a bug in this script. The DUMP directory gets cleared out periodically via the OS.
+
+```
+if [ ! -z $1 ] ; then CAMNUM=$1 ;
+else echo "$LOGTXT no argument for cmove4.sh" >> $LOG ; usage ;
+fi
+
+```
+This script needs an argument in the form of camera4 or camera14. This is because older Amcrest cameras stored data differently. We'll only cover the newer model section which eliminates a lot of code if you don't have to support the older cameras.
+
+```
+DESTREPO="$BASE/$CAMNUM/new" 
+```
+
+
