@@ -1,4 +1,8 @@
 Welcome to the cameras wiki!
+## Preamble
+This code was written a long time ago in bash and perl and hasn't been updated or changed because it manages all my cameras with little effort on my part.
+
+The code I'm sharing should be completely rewritten from ground up and simplified. I'll try and explain it the best I can.
 
 ## Introduction
 This github project will hopefully explain the process and code that captures video snippets used by the @leavitt_palmer twitter account. The code shared here will need to be modified manually somewhat to run on a different system and camera angle.
@@ -40,6 +44,11 @@ Now myuserid can read and write and file in /home/cameras which is where all the
 
 I always connect cameras via wires. Wireless works most of the time but fails a lot. Cutting wireless out of the equation using a physical wire to a server or network switch is very reliable. If on a non-wifi subnet that lessens the chance of someone snooping usernames and passwords.
 
+Assume the cameras account password is compromised because it sends it in the clear via FTP. You can shut off ssh access by adding this to /etc/ssh/sshd_config
+
+`DenyUsers cameras`
+
+
 ### Amcrest 2M 1080p camera 
 You can get on Amazon for $50. I always set a static IP on a 192.168.x. private subnet. Static IPs simplifies things for the network server. I pick an IP range for the cameras. For example: Camera number 6 would be base camera IP + 6. If base camera IP was 192.168.0.200 then IP for camera number 6 would be 192.168.0.206. Keep it Simple.
 
@@ -50,7 +59,7 @@ Once you have your angle set then go to the Motion Detect and choose a small are
 ### An FTP server
 Linux is the easiest since vstftpd, and FTP server, is almost always included in every base distro. All linux distros have bash and perl. There's nothing exotic in any of these scripts so old versions of perl and bash will probably work. Most this code was developed under Ubuntu 18.04. 
 
-Will need to install the DBI module for perl <insert instructions here>
+Will need to install the DBI module for perl for later chapters. <insert instructions here>
 
 Windows can run an FTP server and theoretically run bash and perl scripts but don't know how that would be done.
 
