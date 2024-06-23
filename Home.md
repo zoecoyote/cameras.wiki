@@ -221,7 +221,7 @@ sudo chown myuserid:myuserid /mnt/tmpfs
 The above directory must be made manually.
 
 The below image shows how mkarray4.sh fits into the picture. 
-![image](https://github.com/zoecoyote/cameras/assets/7065258/67014d24-a12a-44db-96fd-31f9dbbdb87c)
+![image](https://github.com/zoecoyote/cameras/assets/7065258/1aea6721-a4e3-4951-ab30-9185e046f7ac)
 
 It takes the first three jpeg snapshots and runs them through convert, part of ImageMagick, as shown below.
 
@@ -254,6 +254,41 @@ The n1_visual.dat and n2_visual.dat show the same data but easier to see.
 ![image](https://github.com/zoecoyote/cameras/assets/7065258/328b8749-d026-43f2-bc6c-51d936228349)
 
 All 100 differences can be seen for this transition. The visual data was used to debug all of this as we move onto the script figuring what to keep and what to kick.
+
+The mkarray4.sh script calls a script called showdata.sh. 
+```
+showdata_fh="$C6/mkarray4.dat
+SHOWDATA="$C6/bin/showdata.sh" ; # showdata script
+$SHOWDATA  $daydir  > $showdata_fh ;
+```
+This script will process n1.dat and n2.dat files and determine whether it's an incoming or outgoing car of something else. Incoming cars will have lots of disturbance on the right hand side of the image in the first transition and lots in the second.
+
+Approaching cars will have lots of disturbance in the first transition and then second. We want the the approaching and not the incoming or something else. The showdata.sh script will do that with the help from sortvdata.pl
+```
+# $BASE is your camera root directory
+SORTVDATA="$BASE/bin/sortvdata.pl" ;
+cat $BASE/tmp.dat | $SORTVDATA   > $BASE/tmp1.dat ;
+```
+The tmp1.dat file will look something like this:
+```
+0 1 0 2 2 1 0 0 0 0 
+0 0 1 1 1 1 0 0 0 0 
+0 1 -1 1 1 0 0 0 0 0 
+3 6 4 4 -3 2 6 4 2 0
+kicked
+reason: k2total=4
+end ---------
+```
+This was a 2nd transition and you can see from the numbers output by sortvdata.pl there is disturbance on the left and little on the right which means incoming car so kick this .mp4. The showdata.sh script will then move the file to a kicked directory where it can be spot checked later if necessary.
+
+This code was written so long ago I can't describe how it works but it took some time tuning the sortvdata.pl script. The showdata.sh script has debug commands 'show' and 'showarray' used to tune sortvdata.pl. Rewriting all this from scratch could simplify things a lot.
+
+I would rewrite the bash scripts and do mostly in perl ( or python if you prefer ).
+
+
+
+
+
 
 
 
