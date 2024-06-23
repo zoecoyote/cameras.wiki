@@ -199,6 +199,9 @@ That is all for now. The next chapter will cover filtering that is used by camer
 ## Chapter 2 Filtering
 ### Preamble
 
+![image](https://github.com/zoecoyote/cameras/assets/7065258/8afabe8b-57ab-4b53-a1bf-9763c7ee2716)
+
+
 
 
 
