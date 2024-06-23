@@ -196,8 +196,8 @@ apt install feh
 ```
 That is all for now. The next chapter will cover filtering that is used by camera6, the stop sign camera. Filtering uses the 5 snapshots to determine if it's an approach or something else. This normally eliminates around 2/3 of all camera snippets. In a normal summer day the stop sign camera gets 450 triggers and filtering cuts it down to around 150. In the winter that number is down to 100.
 
-##Chapter 2 Filtering
-###Preamble
+## Chapter 2 Filtering
+### Preamble
 
 
 
