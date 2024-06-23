@@ -199,7 +199,65 @@ That is all for now. The next chapter will cover filtering that is used by camer
 ## Chapter 2 Filtering
 ### Preamble
 
+The Unix Way is another way of saying Keep It Simple (KISS). Here's a good summary from Wikipedia.
+
 ![image](https://github.com/zoecoyote/cameras/assets/7065258/8afabe8b-57ab-4b53-a1bf-9763c7ee2716)
+
+Each chapter is a set of programs that perform one function setting up data for the next set of programs. This chapter covers Filtering out all triggered events that aren't approaches. Half of all vehicles that trigger the camera will be traveling inbound.
+
+I wrote these scripts many years ago and they work even though the code is a bit of a mess. I'm uploading as is, the code that works, and will try and explain it as best as possible here.
+
+### mkarray4.sh
+
+Usage: ./mkarray4.sh dirname
+
+where dirname is the root directory called 'new' where all the .mp4 and .jpg files where moved to in Chapter 1.
+
+This script takes the first three snapshots called N N1 and N2 and divides them each into 10x10=100 sections, labeled schmoo_000.jpg to schmoo_099.jpg and stores them in /mnt/tmpfs.
+```
+sudo mkdir /mnt/tmpfs
+sudo chown myuserid:myuserid /mnt/tmpfs
+```
+The above directory must be made manually.
+
+The below image shows how mkarray4.sh fits into the picture. 
+![image](https://github.com/zoecoyote/cameras/assets/7065258/67014d24-a12a-44db-96fd-31f9dbbdb87c)
+
+It takes the first three jpeg snapshots and runs them through convert, part of ImageMagick, as shown below.
+
+![image](https://github.com/zoecoyote/cameras/assets/7065258/4cc789de-bee4-4606-a7c4-d8490f261ded)
+
+The convert command throws 100 jpegs into /mnt/tmpfs/N,N1,and N2 directories. The /mnt/tmpfs could be any directory you choose. It's just the directory in the code.
+
+N is the trigger snapshot, N1 is +1 second, N2 +2 seconds. We only need to see two transition. The N<->N1 transition and N1<->N2 transition are compared using the compare command in ImageMagick. 
+```
+mycmp=$(compare -metric MAE $file1 $file2  null: 2>&1 ) ;
+```
+This is done 100 times for each of the two transitions. The data for this is stored in an array directory called $ADIR in the code. The stop sign camera stores it in camera6 root directory which is called $C6. The array directory must be made manually and it must be there.
+
+There is a lot of code surrounding the above compare statement to cycle through all the jpegs.
+
+In each dateid_seqnum you end up with 4 files:
+```
+n1.dat
+n1_visual.dat
+n2.dat
+n2_visual.dat
+```
+The n1.dat and n2.dat are used by the next program and look like this:
+
+![image](https://github.com/zoecoyote/cameras/assets/7065258/5c65b29f-452f-4cdd-ad7f-c5a050f5d6f1)
+
+These show the differences between the two images in their zone.
+
+The n1_visual.dat and n2_visual.dat show the same data but easier to see.
+![image](https://github.com/zoecoyote/cameras/assets/7065258/328b8749-d026-43f2-bc6c-51d936228349)
+
+All 100 differences can be seen for this transition. The visual data was used to debug all of this as we move onto the script figuring what to keep and what to kick.
+
+
+
+
 
 
 
