@@ -212,7 +212,11 @@ The filtering code assumes you moved a day of .mp4 files into /home/mea/cams/cam
 
 This directory structure is used by the play_3.0.sh script that allows you to browse videos by displaying snapshots. All cameras follow this structure. When we move videos around to a another directory that directory will follow this structure so play_3.0.sh can be used on any of them, for reviewing of debugging purposes.
 
-Filtering will take new 'new' directory and separate files into a directory called 'postsort' which contain approaches and a directory called 'kicked-dateid' which contain snippets that aren't approaches and should be deleted. None of these scripts delete anything. Deletion has to be done manually, outside the scope of this project.
+Filtering will take new 'new' directory and separate files into the following 2 directories
+* $C6/postsort -- contains all the selected approaches 
+* $C6/kicked-dateid -- contains snippets that aren't approaches and should be deleted. 
+
+None of these scripts delete anything. Deletion has to be done manually, outside the scope of this project.
 
 This chapter introduces the following files:
 * clean.sh -- this script just moves files into /tmp/dump that are outside the time limits for the season.
@@ -225,7 +229,7 @@ This chapter introduces the following files:
 The cron job that runs at 11:25pm every night does Chapter 1 and 2 by doing this:
 ```
 BASE="/home/mea/cams" ;
-$BASE/clean.sh new ;
+$BASE/camera6/clean.sh new ;
 $BASE/cmove4.sh camera6 >> $LOG ;
 $BASE/camera6/mkarray4.sh new >> $LOG ;
 ```
@@ -261,7 +265,7 @@ sudo apt install imagemagick
 
 The convert command throws 100 jpegs into /mnt/tmpfs/N,N1,and N2 directories. The /mnt/tmpfs could be any directory you choose. It's just the directory in the code.
 
-N is the trigger snapshot, N1 is +1 second, N2 +2 seconds. We only need to see two transition. The N<->N1 transition and N1<->N2 transition are compared using the compare command in ImageMagick. 
+N is the trigger snapshot, N1 is +1 second, N2 +2 seconds. We only need to see two transitions. The N<->N1 transition and N1<->N2 transition are compared using the compare command in ImageMagick. 
 ```
 mycmp=$(compare -metric MAE $file1 $file2  null: 2>&1 ) ;
 ```
