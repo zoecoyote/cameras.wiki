@@ -234,10 +234,11 @@ All the other cameras just do $BASE/cmove.sh and then run a rotate.sh script to 
 BTW: My scripts are all over the place and should be stored in one place which is not good but it is what it is. I'm uploading the code as is because it works and changing anything could make it not work and cause me headaches. So let's get to it starting with mkarray4.sh.
 
 ### mkarray4.sh
-
+```
 Usage: ./mkarray4.sh dirname
+```
 
-where dirname is the root directory called 'new' where all the .mp4 and .jpg files where moved to in Chapter 1.
+dirname is the root directory called 'new' in Chapter1 where all the .mp4 and .jpg files where moved to.
 
 This script takes the first three snapshots called N N1 and N2 and divides them each into 10x10=100 sections, labeled schmoo_000.jpg to schmoo_099.jpg and stores them in /mnt/tmpfs.
 ```
