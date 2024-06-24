@@ -207,6 +207,31 @@ Each chapter is a set of programs that perform one function setting up data for 
 
 I wrote these scripts many years ago and they work even though the code is a bit of a mess. I'm uploading as is, the code that works, and will try and explain it as best as possible here.
 
+The code assumes a setup where camera root directories are stored in /home/mea/cams/camera6 ( for the stop sign camera ).
+The filtering code assumes you moved a day of .mp4 files into /home/mea/cams/camera6/new which is structured with .mp4 files underneath and a snap directory containing all the dateid_seqnum.jpg files.
+
+This directory structure is used by the play_3.0 script that allows you to browse videos by displaying snapshots. All cameras follow this structure. When we move videos around to a another directory that directory will follow this structure so play_3.0.sh can be used on any of them.
+
+Filtering will take new 'new' directory and separate files into a directory called 'postsort' which contain approaches and a directory called 'kicked-dateid' which contain snippets that aren't approaches and should be deleted. None of these scripts delete anything. Deletion has to be done manually, outside the scope of this project.
+
+This chapter introduces the following files:
+* clean.sh -- this script just moves files into /tmp/dump that are outside the time limits for the season.
+* mkarray4.sh -- the main called shell script that should be rewritten in perl or python
+* showdata.sh -- helper script to analyze compare data
+* sortvdata.pl -- called by showdata.sh, used to determine which video to kick
+* process.sh -- called by mkarray4.sh, used to process move statements made by showdata.sh (it's a mess!)
+* n1.dat,n2.dat ... -- text example data for illustrative purposes
+
+The cron job that runs at 11:25pm every night does Chapter 1 and 2 by doing this:
+```
+BASE="/home/mea/cams" ;
+$BASE/cmove4.sh camera6 >> $LOG
+$BASE/camera6/mkarray4.sh new >> $LOG
+```
+All the other cameras just do $BASE/cmove.sh and then run a rotate.sh script to clean out the old.
+
+BTW: My scripts are all over the place which is not good but it is what it is. I'm uploading the code as is because it works and changing anything could make it not work and cause me headaches. So let's get to it starting with mkarray4.sh.
+
 ### mkarray4.sh
 
 Usage: ./mkarray4.sh dirname
