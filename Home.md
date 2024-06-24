@@ -210,7 +210,7 @@ I wrote these scripts many years ago and they work even though the code is a bit
 The code assumes a setup where camera root directories are stored in /home/mea/cams/camera6 ( for the stop sign camera ).
 The filtering code assumes you moved a day of .mp4 files into /home/mea/cams/camera6/new which is structured with .mp4 files underneath and a snap directory containing all the dateid_seqnum.jpg files.
 
-This directory structure is used by the play_3.0 script that allows you to browse videos by displaying snapshots. All cameras follow this structure. When we move videos around to a another directory that directory will follow this structure so play_3.0.sh can be used on any of them.
+This directory structure is used by the play_3.0.sh script that allows you to browse videos by displaying snapshots. All cameras follow this structure. When we move videos around to a another directory that directory will follow this structure so play_3.0.sh can be used on any of them, for reviewing of debugging purposes.
 
 Filtering will take new 'new' directory and separate files into a directory called 'postsort' which contain approaches and a directory called 'kicked-dateid' which contain snippets that aren't approaches and should be deleted. None of these scripts delete anything. Deletion has to be done manually, outside the scope of this project.
 
@@ -218,7 +218,7 @@ This chapter introduces the following files:
 * clean.sh -- this script just moves files into /tmp/dump that are outside the time limits for the season.
 * mkarray4.sh -- the main called shell script that should be rewritten in perl or python
 * showdata.sh -- helper script to analyze compare data
-* sortvdata.pl -- called by showdata.sh, used to determine which video to kick
+* sortvdata.pl -- called by showdata.sh, used to determine which videos to kick and keep
 * process.sh -- called by mkarray4.sh, used to process move statements made by showdata.sh (it's a mess!)
 * n1.dat,n2.dat ... -- text example data for illustrative purposes
 
@@ -230,7 +230,7 @@ $BASE/camera6/mkarray4.sh new >> $LOG
 ```
 All the other cameras just do $BASE/cmove.sh and then run a rotate.sh script to clean out the old.
 
-BTW: My scripts are all over the place which is not good but it is what it is. I'm uploading the code as is because it works and changing anything could make it not work and cause me headaches. So let's get to it starting with mkarray4.sh.
+BTW: My scripts are all over the place and should be stored in one place which is not good but it is what it is. I'm uploading the code as is because it works and changing anything could make it not work and cause me headaches. So let's get to it starting with mkarray4.sh.
 
 ### mkarray4.sh
 
@@ -243,7 +243,7 @@ This script takes the first three snapshots called N N1 and N2 and divides them 
 sudo mkdir /mnt/tmpfs
 sudo chown myuserid:myuserid /mnt/tmpfs
 ```
-The above directory must be made manually.
+The above directory must be made manually. That directory can be anywhere. The code uses /tmp/tmpfs because awhile ago I was mounting a tmpfs RAM disk to speed things up a bit.
 
 The below image shows how mkarray4.sh fits into the picture. 
 ![image](https://github.com/zoecoyote/cameras/assets/7065258/1aea6721-a4e3-4951-ab30-9185e046f7ac)
@@ -306,9 +306,18 @@ end ---------
 ```
 This was a 2nd transition and you can see from the numbers output by sortvdata.pl there is disturbance on the left and little on the right which means incoming car so kick this .mp4. The showdata.sh script will then move the file to a kicked directory where it can be spot checked later if necessary.
 
-This code was written so long ago I can't describe how it works but it took some time tuning the sortvdata.pl script. The showdata.sh script has debug commands 'show' and 'showarray' used to tune sortvdata.pl. Rewriting all this from scratch could simplify things a lot.
+The image above showing interaction between the script is somewhat misleading when it comes to moving files. Moving files was a big problem when getting all of this to work because if something went wrong and the script moved all the files I would have to untangle the mess by moving everything back and start over. So instead of moving the showdata.sh script simply write the move statements into a file for another script called process.sh to interpret later. This allowed me to debug without screwing up the filesystem.
 
-I would rewrite the bash scripts and do mostly in perl ( or python if you prefer ).
+If I were to rewrite this code I would eliminate process.sh and consolidate showdata.sh. But for some reason all of this works and I have had little incentive to screw it up by "fixing" it. :-)
+
+![image](https://github.com/zoecoyote/cameras/assets/7065258/b62a40f0-0981-46a1-afbb-53e995161cd6)
+
+
+This code was written so long ago I can't completely describe how it works but it took some time tuning the sortvdata.pl script. The showdata.sh script has debug commands 'show' and 'showarray' used to tune and debug sortvdata.pl. Rewriting all this from scratch could simplify things a lot.
+
+I would rewrite the bash scripts and do it mostly in perl ( or python if you prefer ). Bash is good for managing file systems and executing OS commands but terrible when it comes to crunching data.
+
+That is all for Filtering which takes ~450 triggered events down to 150 in the summer and ~300 events down to 100 in the winter months. Chapter 3 covers Reviewing the selected snippets in the 'postsort' directory.
 
 
 
