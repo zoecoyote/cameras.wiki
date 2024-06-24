@@ -225,8 +225,9 @@ This chapter introduces the following files:
 The cron job that runs at 11:25pm every night does Chapter 1 and 2 by doing this:
 ```
 BASE="/home/mea/cams" ;
-$BASE/cmove4.sh camera6 >> $LOG
-$BASE/camera6/mkarray4.sh new >> $LOG
+$BASE/clean.sh new ;
+$BASE/cmove4.sh camera6 >> $LOG ;
+$BASE/camera6/mkarray4.sh new >> $LOG ;
 ```
 All the other cameras just do $BASE/cmove.sh and then run a rotate.sh script to clean out the old.
 
