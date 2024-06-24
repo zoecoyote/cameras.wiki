@@ -254,6 +254,11 @@ It takes the first three jpeg snapshots and runs them through convert, part of I
 
 ![image](https://github.com/zoecoyote/cameras/assets/7065258/4cc789de-bee4-4606-a7c4-d8490f261ded)
 
+You can install imagemagick on Ubuntu by typing this:
+```
+sudo apt install imagemagick
+```
+
 The convert command throws 100 jpegs into /mnt/tmpfs/N,N1,and N2 directories. The /mnt/tmpfs could be any directory you choose. It's just the directory in the code.
 
 N is the trigger snapshot, N1 is +1 second, N2 +2 seconds. We only need to see two transition. The N<->N1 transition and N1<->N2 transition are compared using the compare command in ImageMagick. 
