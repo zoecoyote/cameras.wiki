@@ -354,7 +354,30 @@ PATH command should go into a .profile or something.  Then to run the code for t
 ```
 play postsort
 ```
-You can run play on any directory structured as described in Chapter 2. Every directory videos get moved to by this and other scripts follow the same structure so you can use play on any of them.
+You can run play on any directory structured as described in Chapter 2. Every directory videos get moved to by this and other scripts follow the same structure so you can use play on any of them. Here's an example menu using play.
+
+![image](https://github.com/user-attachments/assets/170bd92a-ce67-45bc-9067-bce805f06132)
+
+This is the bottom half of a screenshot taken today. Enter the number will bring up the list of videos for that day. Since I'm two weeks behind reviewing right now the latest day is #14. Let's start at the top and enter 1 into the dialog box.
+
+![image](https://github.com/user-attachments/assets/91fcc72d-b886-448f-a1b2-a438f771deb4)
+
+This is the bottom of the list where you enter the video start. Once you enter a start # it automatically shows the trigger snapshot. You can then hit the arrow key to move to the next or hit q which exits the snapshot view returning you this this prompt.
+
+![image](https://github.com/user-attachments/assets/b2e69404-d00b-49cc-97d2-682115328777)
+
+If you hit return here it sends the video into a tmp directory and brings up the next video automatically. This is how you can cycle through 100+ snapshots very quickly. If you click the letter d then return it sends the video into a directory called "cstop." The letter d was chosen because of its location on the keyboard making it easy to send fast cars into the cstop directory for Chapter 4 processing. A directory called bstop is used for pedestrian interactions but that must be typed in full. I also keep a directory of trucks, bikes, cargo bikes, me , etc.
+If you type a name into the prompt it will send the video into a custom directory. 
+
+**Note**: The current text menu is misleading with old stuff, like "tag twitter," not supported in play_3.0.sh. Tagging twitter vids comes in Chapter 4 "Slice,Dice,and Database."
+
+So that's the UI. A little clunky but it works and how I quickly sort through ~150 videos/day in summer and ~100/day in winter. I can get through an entire week in about 15 minutes.
+
+All of this can be easily converted into html for showing the first three snapshots in a form to choose fomr. You can easily set up an apache html server on any Linux box to host this internally. I might do this someday -- perhaps after writing up Chapter 4 of this project.
+
+## play_3.0.sh walk through
+
+Let's step through important sections of the play code.
 
 
 
