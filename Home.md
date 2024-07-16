@@ -330,7 +330,31 @@ I would rewrite the bash scripts and do it mostly in perl ( or python if you pre
 
 That is all for Filtering which takes ~450 triggered events down to 150 in the summer and ~300 events down to 100 in the winter months. Chapter 3 covers Reviewing the selected snippets in the 'postsort' directory.
 
+## Chapter 3 Reviewing
+Each day code from Chapters 1 and 2 are executed in a Unix cron job filling the postsort hopper with 100+ 20-30 second videos of all objects approaching the stop sign eliminating 2/3 of the total taken. And the code works well -- they almost all are approaches with few false positives and negatives.
 
+The next chapter is very CPU intensive in that it breaks down each video into frames and counts how many from trigger to crosswalk. It takes ~20 seconds to process each video. The postsort set contains people, bikes, sometimes birds approaching and cars going slowly ( and sometimes they do stop ). We need to reduce this further to present chapter 4 with a clean set and we don't want to become a data hoarder. My arbitrary number was to get it down to around 20/day or 600/month.
+
+Now that we have a good set of approaches this Chapter was supposed to run code to detect disturbance in the snapshot_2 <-> snapshot_3 transition. If a car hit this transition they were going very fast. Using the play_3.0.sh script already published in Chapter 1 I began to review this manually to get an idea how to code it.
+
+The original purpose of this camera was to produce a monthly 3 minute video ( 30 6 second snippets or 1 snippet/day ) to Everyblock which always stirred controversy. Everyblock shuttered in 2018 right when I was coding this. Using the play_3.0.sh script I could manually fly through a day of snapshots in a couple of minutes and discovered the most interesting videos, the ones with pedestrians, would get filtered out never to be seen with an automated script.
+
+This Chapter will simply cover the play_3.0.sh script the I still use to manually separate videos into buckets for Chapter 4. Chapter 4 code will be the most of all chapters in this project.
+
+### play_3.0.sh
+
+My versioning of code is rudimentary. The play_3.0.sh script is the third major revision written in bash. It is a mess and it should have been written in perl because bash is backwards for coding a UI but that's what I started with and simply let it evolve. I'm posting all this code as is because it works, I'm using it now, and if I wait until I rewrite it it will never get done.
+
+In Unix I organize like this:
+```
+PATH=$PATH:$HOME/bin
+ln -s $PATHTOCODE/play_3.0.sh $HOME/bin/play
+```
+PATH command should go into a .profile or something.  Then to run the code for the postsort hopper by
+```
+play postsort
+```
+You can run play on any directory structured as described in Chapter 2. Every directory videos get moved to by this and other scripts follow the same structure so you can use play on any of them.
 
 
 
